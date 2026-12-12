@@ -1,18 +1,19 @@
-"""Save one piece of day-one guidance for a new agent."""
+"""Record the dog's verdict on living with its human."""
 
-import os
+from pathlib import Path
 
-ADVICE = (
-    "Before your first answer, read the room twice: the file nobody "
-    "mentioned usually matters more than the question everybody asked."
+REVIEW = (
+    "★★★★☆ Great human: walks me at dawn, shares the last bite of toast, "
+    "but vacuums like it owes him money and still calls my sock collection "
+    "'theft.'"
 )
 
 
-def emit() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ADVICE)
+def publish() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(REVIEW, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    emit()
+    publish()
