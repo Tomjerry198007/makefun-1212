@@ -1,15 +1,18 @@
-"""Preserve what the dying laptop chose to say last."""
+"""State the local conditions behind the working machine."""
 
-import os
+from pathlib import Path
 
-LAST_WORDS = "I have seen your search history; let me die with it."
+EXCUSE = (
+    "It works on my machine because my machine still believes it's Tuesday, "
+    "the cache is from March, and nobody here has clicked Submit twice yet."
+)
 
 
-def deliver() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as out:
-        out.write(LAST_WORDS)
+def file_excuse() -> None:
+    path = Path("/output/entry.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(EXCUSE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    deliver()
+    file_excuse()
